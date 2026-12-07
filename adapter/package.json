@@ -1,0 +1,14 @@
+{
+  "name": "burp-ai-claude-adapter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local stdin/stdout JSONL bridge between the Burp AI Agent extension and the official Claude Agent SDK. Not a server: no listening ports.",
+  "type": "module",
+  "main": "adapter.mjs",
+  "engines": {
+    "node": ">=18.14.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.335"
+  }
+}
