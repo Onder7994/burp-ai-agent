@@ -47,8 +47,8 @@ export function classifyError(message, info) {
   if (/abort|interrupt/i.test(m)) return 'CANCELLED';
   if (/not logged in|login|authenticat|unauthori[sz]ed|\b401\b|oauth/i.test(m)) return 'AUTH_REQUIRED';
   if (/rate.?limit|\b429\b|usage limit|overloaded/i.test(m)) return 'RATE_LIMIT';
-  if (/no rollout|thread.*not found|session.*not found|conversation.*not found/i.test(m)) return 'SESSION_NOT_FOUND';
-  if (/ENOENT|not found.*codex|spawn/i.test(m)) return 'CLI_NOT_FOUND';
+  if (/no rollout|(?:thread|session|conversation).{0,200}not found/i.test(m)) return 'SESSION_NOT_FOUND';
+  if (/ENOENT|not found.{0,200}codex|spawn/i.test(m)) return 'CLI_NOT_FOUND';
   if (/ENOTFOUND|ECONNRESET|ECONNREFUSED|ETIMEDOUT|network|fetch failed/i.test(m)) return 'NETWORK';
   return 'PROCESS_FAILED';
 }
