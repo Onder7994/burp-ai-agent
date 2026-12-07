@@ -9,6 +9,6 @@
     "node": ">=18.14.0"
   },
   "dependencies": {
-    "@anthropic-ai/claude-agent-sdk": "0.3.335"
+    "@anthropic-ai/claude-agent-sdk": "0.3.336"
   }
 }
